@@ -1,0 +1,12 @@
+# requirements.txt
+
+pyserial
+pyzipper
+reportlab
+gurux_dlms
+gurux_common
+gurux_net
+gurux_serial
+matplotlib
+Pillow
+tkcalendar

@@ -1,0 +1,45 @@
+; YourAppName.iss
+; -- Example Inno Setup script for DLMSMeterReader --
+
+#include "version.ispp"
+
+[Setup]
+; NOTE: The value of AppId uniquely identifies this application.
+; Do not use the same AppId value in installers for other applications.
+SetupIconFile=D:\AnilSir_Development\dlms_meter_reader_python\Asdaq_BCS\icons\logo.ico
+AppId={{60E997C0-C7EF-4C60-AE47-A3C258AC445F}}
+AppName=ASDAQ BCS
+AppVersion={#MyAppVersion}
+AppPublisher=ASDAQ, Inc.
+AppPublisherURL=http://www.asdaqsys.com/
+AppSupportURL=http://www.asdaqsys.com/
+DefaultDirName=C:\ASDAQ BCS
+DisableProgramGroupPage=yes
+; "ArchitecturesAllowed=x64" specifies that the installer should only run on 64-bit Windows.
+; Remove this line if your application is 32-bit.
+ArchitecturesAllowed=x64
+; "PrivilegesRequired=admin" requests administrator privileges for the installation.
+PrivilegesRequired=admin
+OutputDir=userdocs:Output
+OutputBaseFilename=ASDAQ_BCS_Setup
+Compression=lzma
+SolidCompression=yes
+WizardStyle=modern
+
+[Languages]
+Name: "english"; MessagesFile: "compiler:Default.isl"
+
+[Tasks]
+Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{cm:AdditionalIcons}"; Flags: unchecked
+
+[Files]
+; This will package everything from your PyInstaller output directory into the installer.
+Source: "dist\DLMSMeterReader\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
+; NOTE: Don't use "Flags: ignoreversion" on any shared system files
+
+[Icons]
+Name: "{autoprograms}\ASDAQ BCS"; Filename: "{app}\ASDAQ BCS.exe"
+Name: "{autodesktop}\ASDAQ BCS"; Filename: "{app}\ASDAQ BCS.exe"; Tasks: desktopicon
+
+[Run]
+Filename: "{app}\ASDAQ BCS.exe"; Description: "{cm:LaunchProgram,ASDAQ BCS}"; Flags: nowait postinstall skipifsilent

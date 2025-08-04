@@ -1,0 +1,7 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<!DOCTYPE xml>
+<Settings>
+<!-- SANDS - DLMS - RAWDATA- COLLECTIOM - AND - CONVERTION - SW - FUP - VER 1.94 -->
+  <!-- <parentdrive>data</parentdrive> -->
+  <parentdrive>../data</parentdrive>    
+</Settings>
